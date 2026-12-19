@@ -1503,6 +1503,10 @@ export function Biology() {
                             05 LABS
                         </div>
 
+                        <button type="button" class="biology-premium-entry" data-page="premium-lab">
+                            ENTER 3D PREMIUM LAB ↗
+                        </button>
+
                     </div>
 
                 </div>

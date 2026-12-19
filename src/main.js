@@ -9,6 +9,8 @@ import "./styles/physics.css";
 import "./styles/home.css";
 import "./styles/chemistry.css";
 import "./styles/enzyme.css";
+import "./styles/premium-lab.css";
+import "./styles/school-portal.css";
 
 
 // ============================================================
@@ -112,6 +114,13 @@ import {
 } from "./simulations/ph/PHSimulator.js";
 
 // ============================================================
+// PREMIUM 3D LABORATORY
+// ============================================================
+import { PremiumLabPage, initPremiumLab } from "./simulations/premium/PremiumLab.js";
+import { SchoolPortal, initSchoolPortal } from "./pages/SchoolPortal.js";
+import { SchoolAdmin, initSchoolAdmin } from "./pages/SchoolAdmin.js";
+
+// ============================================================
 // ROUTER
 // ============================================================
 
@@ -212,6 +221,21 @@ registerRoute(
 registerRoute(
     "ph",
     PH
+);
+
+registerRoute(
+    "premium-lab",
+    PremiumLabPage
+);
+
+registerRoute(
+    "school",
+    SchoolPortal
+);
+
+registerRoute(
+    "school-admin",
+    SchoolAdmin
 );
 
 // ============================================================
@@ -614,6 +638,18 @@ function initializePage(
 
         case "biology":
 
+            break;
+
+        case "premium-lab":
+            currentCleanup = initPremiumLab();
+            break;
+
+        case "school":
+            currentCleanup = initSchoolPortal();
+            break;
+
+        case "school-admin":
+            currentCleanup = initSchoolAdmin();
             break;
 
         default:
